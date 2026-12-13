@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: sans-serif; margin: 20px; line-height: 1.6; }
+  .pregunta { margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+  .botones button { margin-right: 10px; padding: 8px 16px; cursor: pointer; }
+  .feedback { margin-top: 10px; font-weight: bold; }
+  .correct { color: green; }
+  .wrong { color: red; }
+</style>
+</head>
+<body>
+
+<h3>Diálogo</h3>
+<p>John: Hello! What is your name?<br>
+Peter: My name is Peter. <br>
+Peter: I am 20 years old.<br>
+Peter: I am from Canada. I am Canadian.</p>
+
+<h3>Ejercicios</h3>
+
+<!-- Pregunta 1 -->
+<div class="pregunta">
+  <p>1. Peter is 20 years old.</p>
+  <div class="botones">
+    <button onclick="verificar(1, 'verdadero')">True</button>
+    <button onclick="verificar(1, 'falso')">False</button>
+    <button onclick="verificar(1, 'nd')">Not Given</button>
+  </div>
+  <div id="fb1" class="feedback"></div>
+</div>
+
+<!-- Pregunta 2 -->
+<div class="pregunta">
+  <p>2. John is from Canada.</p>
+  <div class="botones">
+    <button onclick="verificar(2, 'verdadero')">True</button>
+    <button onclick="verificar(2, 'falso')">False</button>
+    <button onclick="verificar(2, 'nd')">Not Given</button>
+  </div>
+  <div id="fb2" class="feedback"></div>
+</div>
+
+<script>
+function verificar(numPregunta, respuestaUsuario) {
+  let feedbackDiv = document.getElementById('fb' + numPregunta);
+  feedbackDiv.innerHTML = '';
+  
+  if (numPregunta === 1) {
+    if (respuestaUsuario === 'verdadero') {
+      feedbackDiv.innerHTML = '¡Correcto!';
+      feedbackDiv.className = 'feedback correct';
+    } else {
+      feedbackDiv.innerHTML = 'Incorrecto. El texto dice explícitamente: "I am 20 years old" (Peter).';
+      feedbackDiv.className = 'feedback wrong';
+    }
+  } else if (numPregunta === 2) {
+    if (respuestaUsuario === 'nd') {
+      feedbackDiv.innerHTML = '¡Correcto!';
+      feedbackDiv.className = 'feedback correct';
+    } else {
+      feedbackDiv.innerHTML = 'Incorrecto. El texto dice que Peter es de Canadá, pero no menciona el origen de John.';
+      feedbackDiv.className = 'feedback wrong';
+    }
+  }
+}
+</script>
+
+</body>
+</html>
