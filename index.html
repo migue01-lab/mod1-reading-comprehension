@@ -2,68 +2,124 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<title>True, False, Not Given - John & Peter</title>
 <style>
-  body { font-family: sans-serif; margin: 20px; line-height: 1.6; }
-  .pregunta { margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
-  .botones button { margin-right: 10px; padding: 8px 16px; cursor: pointer; }
+  body { font-family: Arial, sans-serif; margin: 24px; line-height: 1.6; max-width: 800px; }
+  .dialogo { background: #f5f7fa; padding: 16px; border-radius: 8px; margin-bottom: 24px; }
+  .pregunta { margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 14px; }
+  .botones button { margin-right: 10px; padding: 8px 16px; cursor: pointer; font-size: 15px; }
   .feedback { margin-top: 10px; font-weight: bold; }
-  .correct { color: green; }
-  .wrong { color: red; }
+  .correct { color: #1b7a2b; }
+  .wrong { color: #c62828; }
 </style>
 </head>
 <body>
 
-<h3>Diálogo</h3>
-<p>John: Hello! What is your name?<br>
-Peter: My name is Peter. <br>
-Peter: I am 20 years old.<br>
-Peter: I am from Canada. I am Canadian.</p>
+<div class="dialogo">
+  <h3>Diálogo</h3>
+  <p>
+    <strong>John:</strong> Hello! What is your name?<br>
+    <strong>Peter:</strong> My name is Peter. What is your name?<br>
+    <strong>John:</strong> I am John. How old are you, Peter?<br>
+    <strong>Peter:</strong> I am 20 years old. What is your phone number, John?<br>
+    <strong>John:</strong> My number is 555-1234. What is your email, Peter?<br>
+    <strong>Peter:</strong> My email is peter@email.com.<br>
+    <strong>Where are you from, John?</strong><br>
+    <strong>John:</strong> I am from Canada. I am Canadian.
+  </p>
+</div>
 
-<h3>Ejercicios</h3>
+<h3>Say T (true), F (false), NG (not given)</h3>
 
-<!-- Pregunta 1 -->
+<!-- 1. Peter is 20 years old. -->
 <div class="pregunta">
-  <p>1. Peter is 20 years old.</p>
+  <p><strong>1.</strong> Peter is 20 years old.</p>
   <div class="botones">
-    <button onclick="verificar(1, 'verdadero')">True</button>
-    <button onclick="verificar(1, 'falso')">False</button>
-    <button onclick="verificar(1, 'nd')">Not Given</button>
+    <button onclick="verificar(1, 'T')">True (T)</button>
+    <button onclick="verificar(1, 'F')">False (F)</button>
+    <button onclick="verificar(1, 'NG')">Not Given (NG)</button>
   </div>
   <div id="fb1" class="feedback"></div>
 </div>
 
-<!-- Pregunta 2 -->
+<!-- 2. John is 25 years old. -->
 <div class="pregunta">
-  <p>2. John is from Canada.</p>
+  <p><strong>2.</strong> John is 25 years old.</p>
   <div class="botones">
-    <button onclick="verificar(2, 'verdadero')">True</button>
-    <button onclick="verificar(2, 'falso')">False</button>
-    <button onclick="verificar(2, 'nd')">Not Given</button>
+    <button onclick="verificar(2, 'T')">True (T)</button>
+    <button onclick="verificar(2, 'F')">False (F)</button>
+    <button onclick="verificar(2, 'NG')">Not Given (NG)</button>
   </div>
   <div id="fb2" class="feedback"></div>
 </div>
 
+<!-- 3. John's email is john@email.com. -->
+<div class="pregunta">
+  <p><strong>3.</strong> John's email is john@email.com.</p>
+  <div class="botones">
+    <button onclick="verificar(3, 'T')">True (T)</button>
+    <button onclick="verificar(3, 'F')">False (F)</button>
+    <button onclick="verificar(3, 'NG')">Not Given (NG)</button>
+  </div>
+  <div id="fb3" class="feedback"></div>
+</div>
+
+<!-- 4. Peter is from Canada. -->
+<div class="pregunta">
+  <p><strong>4.</strong> Peter is from Canada.</p>
+  <div class="botones">
+    <button onclick="verificar(4, 'T')">True (T)</button>
+    <button onclick="verificar(4, 'F')">False (F)</button>
+    <button onclick="verificar(4, 'NG')">Not Given (NG)</button>
+  </div>
+  <div id="fb4" class="feedback"></div>
+</div>
+
+<!-- 5. John is American. -->
+<div class="pregunta">
+  <p><strong>5.</strong> John is American.</p>
+  <div class="botones">
+    <button onclick="verificar(5, 'T')">True (T)</button>
+    <button onclick="verificar(5, 'F')">False (F)</button>
+    <button onclick="verificar(5, 'NG')">Not Given (NG)</button>
+  </div>
+  <div id="fb5" class="feedback"></div>
+</div>
+
 <script>
-function verificar(numPregunta, respuestaUsuario) {
-  let feedbackDiv = document.getElementById('fb' + numPregunta);
-  feedbackDiv.innerHTML = '';
-  
-  if (numPregunta === 1) {
-    if (respuestaUsuario === 'verdadero') {
-      feedbackDiv.innerHTML = '¡Correcto!';
-      feedbackDiv.className = 'feedback correct';
-    } else {
-      feedbackDiv.innerHTML = 'Incorrecto. El texto dice explícitamente: "I am 20 years old" (Peter).';
-      feedbackDiv.className = 'feedback wrong';
-    }
-  } else if (numPregunta === 2) {
-    if (respuestaUsuario === 'nd') {
-      feedbackDiv.innerHTML = '¡Correcto!';
-      feedbackDiv.className = 'feedback correct';
-    } else {
-      feedbackDiv.innerHTML = 'Incorrecto. El texto dice que Peter es de Canadá, pero no menciona el origen de John.';
-      feedbackDiv.className = 'feedback wrong';
-    }
+const respuestas = {
+  1: {
+    correcta: 'T',
+    explicacion: 'Incorrecto. En el diálogo, Peter dice explícitamente: "I am 20 years old."'
+  },
+  2: {
+    correcta: 'NG',
+    explicacion: 'Incorrecto. El diálogo muestra la edad de Peter (20), pero no menciona la edad de John.'
+  },
+  3: {
+    correcta: 'NG',
+    explicacion: 'Incorrecto. En el diálogo solo se menciona el correo de Peter (peter@email.com), no el de John.'
+  },
+  4: {
+    correcta: 'NG',
+    explicacion: 'Incorrecto. El diálogo dice que John es de Canadá ("I am from Canada"), pero no indica de dónde es Peter.'
+  },
+  5: {
+    correcta: 'F',
+    explicacion: 'Incorrecto. John dice "I am from Canada. I am Canadian", por lo que es canadiense, no estadounidense.'
+  }
+};
+
+function verificar(num, seleccion) {
+  const fb = document.getElementById('fb' + num);
+  const item = respuestas[num];
+
+  if (seleccion === item.correcta) {
+    fb.textContent = '¡Correcto!';
+    fb.className = 'feedback correct';
+  } else {
+    fb.textContent = item.explicacion;
+    fb.className = 'feedback wrong';
   }
 }
 </script>
